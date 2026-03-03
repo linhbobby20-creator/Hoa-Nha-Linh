@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoa Nhà Lính - Tiệm Hoa Pastel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-pink: #ffdae0;
+            --pastel-blue: #d4f1f4;
+            --pastel-green: #e2efde;
+            --accent-soft: #ffb7c5;
+            --text-dark: #5d5d5d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fffafb;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Banner chạy chữ */
+        .moving-banner {
+            background: var(--pastel-pink);
+            padding: 12px 0;
+            border-bottom: 2px dashed #fff;
+        }
+
+        .moving-banner marquee {
+            font-weight: 700;
+            color: #d17a8a;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, var(--pastel-blue) 0%, rgba(255,255,255,0) 100%);
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin: 0;
+            color: #d17a8a;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .phone-tag {
+            display: inline-block;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-top: 15px;
+            font-weight: bold;
+            color: #ff8fa3;
+        }
+
+        /* Lưới sản phẩm */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .flower-card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 183, 197, 0.3);
+        }
+
+        .img-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 320px;
+            margin-bottom: 15px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Overlay ý nghĩa */
+        .meaning-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: 0.4s;
+            font-style: italic;
+            color: #d17a8a;
+            font-weight: 500;
+        }
+
+        .flower-card:hover .meaning-overlay {
+            opacity: 1;
+        }
+
+        .flower-card h3 {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            color: #7a7a7a;
+            min-height: 2.4em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price-tag {
+            font-size: 1.2rem;
+            color: #ff8fa3;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Order Section */
+        .order-section {
+            background: var(--pastel-green);
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 40px;
+            border-radius: 40px;
+            position: relative;
+        }
+
+        .order-form-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid white;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .cta-button {
+            background: #ffb7c5;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(255, 183, 197, 0.4);
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #ff8fa3;
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 3rem; }
+            .container { grid-template-columns: 1fr 1fr; gap: 15px; padding: 10px; }
+            .img-container { height: 200px; }
+            .flower-card h3 { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="moving-banner">
+        <marquee scrollamount="8">
+            ✨ HOA NHÀ LÍNH ✨ - Nơi những cánh hoa kể câu chuyện của trái tim 🌸 Hotline hỗ trợ 24/7: 0327377810 🌸 Chúc bạn hạnh phúc cùng người thương🌸
+        </marquee>
+    </div>
+
+    <header>
+        <h1>Hoa Nhà Lính</h1>
+        <div class="phone-tag">💝 Hotline: 0327377810</div>
+    </header>
+
+    <div class="container">
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/qR0drLck/IMG-1771937767247-1772371557190.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Cảm ơn vì đã luôn là một phần dịu dàng trong cuộc đời tớ."</div>
+            </div>
+            <h3>Tú Cầu Mix Pastel</h3>
+            <div class="price-tag">180.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/3w0ghjr3/IMG-1771937834855-1772371563395.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Yêu thương không cần lời nói, chỉ cần một bó hồng xinh."</div>
+            </div>
+            <h3>Tú Cầu Mix Pastel</h3>
+            <div class="price-tag">180.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/5yz4N0Y6/IMG-1771937804747-1772371565341.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Mong mỗi ngày của bạn đều rạng rỡ như đóa hoa này."</div>
+            </div>
+            <h3>Cẩm Tú Cầu Mix Phăng</h3>
+            <div class="price-tag">500.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/5NtgGCCr/IMG-1771937841795-1772371566492.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Vẻ đẹp kiêu sa và lãng mạn."</div>
+            </div>
+            <h3>Hoa Hồng Ohara</h3>
+            <div class="price-tag">450.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/tTw6MsG3/IMG-1771937857316-1772371569311.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Nhẹ nhàng và tinh khôi."</div>
+            </div>
+            <h3>Cẩm Tú Cầu Mix</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/ZqPDZhKs/IMG-1771937863842-1772371572685.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Sự kết hợp màu sắc hoàn hảo."</div>
+            </div>
+            <h3>Hoa Phăng Mix</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/7YgBSkSP/IMG-1771937871214-1772371575243.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Rạng rỡ như ánh mặt trời."</div>
+            </div>
+            <h3>Đồng Tiền To</h3>
+            <div class="price-tag">150.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/FzXyKYW8/IMG-1771937877820-1772371578193.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Đa sắc màu cho ngày mới."</div>
+            </div>
+            <h3>Đồng Tiền Mix</h3>
+            <div class="price-tag">200.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/7hPLXDfY/IMG-1771937894020-1772371580631.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Bộ ba hoàn hảo: Đồng Tiền & Phăng."</div>
+            </div>
+            <h3>Đồng Tiền To - Mix - Phăng</h3>
+            <div class="price-tag">150k - 250k</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/KzHWpDYz/IMG-1771937901674-1772371583727.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Nét đẹp dịu dàng."</div>
+            </div>
+            <h3>Phăng Mix</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/5NnssmKD/IMG-1771937913373-1772371586330.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Tươi tắn mỗi ngày."</div>
+            </div>
+            <h3>Phăng Mix</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/152qRn86/IMG-1771937930914-1772371589094.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Hồng Ecuador sang trọng."</div>
+            </div>
+            <h3>Hồng Ecuador (10 bông)</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/1Xp39t2K/IMG-1772071453915-1772371596479.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Nhỏ nhắn, xinh xắn."</div>
+            </div>
+            <h3>Tú Cầu Mix</h3>
+            <div class="price-tag">99.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/kMcrdKpn/IMG-1772071453944-1772371598624.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Vẻ đẹp mộc mạc từ Tana."</div>
+            </div>
+            <h3>Hoa Tana</h3>
+            <div class="price-tag">99.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/Z5NVJh5v/IMG-1772071548483-1772371601449.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Món quà nhỏ ý nghĩa."</div>
+            </div>
+            <h3>Đồng Tiền Mini</h3>
+            <div class="price-tag">39.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/Gm3G5wsC/IMG-1772071548516-1772371603610.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Điểm nhấn cho căn phòng."</div>
+            </div>
+            <h3>Tú Cầu Mix</h3>
+            <div class="price-tag">99.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/nrtQK6t5/IMG-1772071631629-1772371606399.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Yêu từ cái nhìn đầu tiên."</div>
+            </div>
+            <h3>Đồng Tiền Mini</h3>
+            <div class="price-tag">79.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/PqQGrD5f/IMG-1772071631661-1772371608578.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Ngọt ngào hương sắc."</div>
+            </div>
+            <h3>Phăng Mix</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/1X4bHYcc/IMG-1772072315555-1772371611632.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Sắc màu rực rỡ."</div>
+            </div>
+            <h3>Đồng Tiền To</h3>
+            <div class="price-tag">150.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/FK69QcWW/IMG-1772072315593-1772371613310.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Luôn hướng về phía mặt trời."</div>
+            </div>
+            <h3>Hoa Hướng Dương</h3>
+            <div class="price-tag">170.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/BnVW83Tq/IMG_1772072493491_1772371615785.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Cánh hoa li ti đáng yêu."</div>
+            </div>
+            <h3>Hoa Tana</h3>
+            <div class="price-tag">99.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/8z08FGRF/IMG_1772072493520_1772371617392.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Tú cầu hồng lãng mạn."</div>
+            </div>
+            <h3>Tú Cầu Hồng Mix</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/43WYHm8T/IMG-1772072613877-1772371620068.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Kích thước ấn tượng."</div>
+            </div>
+            <h3>Đồng Tiền Khổng Lồ</h3>
+            <div class="price-tag">200.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/htg1RZfv/IMG_1772072613912_1772371621527.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Sự phối hợp tinh tế."</div>
+            </div>
+            <h3>Phăng Mix</h3>
+            <div class="price-tag">250.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/7ZVMH12q/IMG_1772072751309_1772371624336.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Bó hoa xinh xắn."</div>
+            </div>
+            <h3>Đồng Tiền (10 Bông)</h3>
+            <div class="price-tag">100.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/0yF5JFmh/IMG_1772072751337_1772371626162.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Dịu dàng sắc tím xanh."</div>
+            </div>
+            <h3>Tú Cầu Mix</h3>
+            <div class="price-tag">180.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/DzGvQ6Pv/IMG_1772072844110_1772371629251.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Vẻ đẹp độc bản."</div>
+            </div>
+            <h3>Tú Cầu Đơn</h3>
+            <div class="price-tag">99.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/52xKS258/IMG_1772072844139_1772371631997.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Nồng nàn và quyến rũ."</div>
+            </div>
+            <h3>Tú Cầu Mix</h3>
+            <div class="price-tag">180.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/MpdPPJts/IMG_1772199205159_1772371646286.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Tươi tắn rạng ngời."</div>
+            </div>
+            <h3>Đồng Tiền To</h3>
+            <div class="price-tag">150.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/63YpT3hZ/IMG_1772199293408_1772371648748.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Mang may mắn đến nhà."</div>
+            </div>
+            <h3>Đồng Tiền To</h3>
+            <div class="price-tag">150.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/brrNnh6m/IMG_1772199293439_1772371651465.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Xinh xắn và thanh lịch."</div>
+            </div>
+            <h3>Đồng Tiền Mini</h3>
+            <div class="price-tag">79.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/VvmZZsQk/IMG_20260301_223700.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Cẩm tú cầu phối màu."</div>
+            </div>
+            <h3>Cẩm Tú Cầu Mix</h3>
+            <div class="price-tag">300.000đ</div>
+        </div>
+
+        <div class="flower-card">
+            <div class="img-container">
+                <img src="https://i.postimg.cc/KvcsnYDP/IMG_20260301_223707.jpg" alt="Hoa">
+                <div class="meaning-overlay">"Đơn giản mà tinh tế."</div>
+            </div>
+            <h3>Cẩm Tú Cầu Đơn</h3>
+            <div class="price-tag">110.000đ</div>
+        </div>
+    </div>
+
+    <section class="order-section">
+        <h2 style="text-align: center; color: #78a083;">✨ Cách Đặt Hoa ✨</h2>
+        <p style="text-align: center;">Khi order, bạn nhắn theo mẫu giúp mình nha ❤️</p>
+        
+        <div class="order-form-box">
+            <b>Tên:</b> ...................................................<br>
+            <b>Tên hoa và giá:</b> .................................<br>
+            <b>Số tiền đã cọc (50%):</b> .........................<br>
+            <b>Ngày lấy & Giờ lấy:</b> ............................<br>
+            <b>Hình thức:</b> Book ship / Đến lấy<br>
+            <b>Note:</b> ..................................................<br>
+            <hr style="border: 0; border-top: 1px solid #fff; margin: 15px 0;">
+            <small><i><b>Ví dụ:</b> Linh Nguyễn, tú cầu mix 180, cọc 90, 8/3, 17h, đến lấy, note: Chúc mẹ 8/3 hạnh phúc.</i></small>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="https://zalo.me/0327377810" class="cta-button">Nhắn Zalo Đặt Ngay</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Thương hiệu bởi Hoa Nhà Lính &copy; 2024 - 2026<br>Mang vẻ đẹp thuần khiết đến tận tay bạn.</p>
+    </footer>
+
+</body>
+</html>
